@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gift Registration</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Courier New", monospace;
+      background-image: url("gift-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #ffffff;
+    }
+
+    .form-box {
+      background: rgba(0, 0, 0, 0.75);
+      width: 60%;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px #ffcc00;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffcc00;
+      text-shadow: 0 0 10px #ffcc00;
+      margin-bottom: 25px;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    td {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    input {
+      width: 95%;
+      padding: 10px;
+      background: black;
+      border: 1px solid #ffcc00;
+      color: #ffffff;
+      border-radius: 6px;
+      font-family: "Courier New", monospace;
+    }
+
+    input::placeholder {
+      color: #cccccc;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      background: #ffcc00;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 15px #ffcc00;
+    }
+
+    input[type="submit"]:hover {
+      background: black;
+      color: #ffcc00;
+      border: 1px solid #ffcc00;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="form-box">
+    <h1>GIFT REGISTRATION FORM</h1>
+
+    <form action="success.html" method="post">
+      <table>
+        <tr>
+          <td>Name</td>
+          <td>
+            <input type="text" name="name" placeholder="Enter your name" required>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Age</td>
+          <td>
+            <input type="number" name="age" placeholder="Enter your age" required>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Address</td>
+          <td>
+            <input type="text" name="address" placeholder="Enter your address">
+          </td>
+        </tr>
+
+        <tr>
+          <td>Mobile Number</td>
+          <td>
+            <input type="number" name="mobile" placeholder="Enter your mobile number" required>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Account Number</td>
+          <td>
+            <input type="number" name="account" placeholder="Enter your account number">
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2">
+            <input type="submit" value="SUBMIT">
+          </td>
+        </tr>
+      </table>
+    </form>
+  </div>
+
+</body>
+</html>

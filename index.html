@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Security for Students</title>
+<link rel="icon" href="img/locked-with-key-emoji-272px.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== GLOBAL ===== */
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:radial-gradient(circle at top,#020617,#000);
+  color:#e5e7eb;
+  overflow-x:hidden;
+}
+
+/* ===== SYMBOL ANIMATION ===== */
+.symbols span{
+  position:fixed;
+  top:-40px;
+  font-size:22px;
+  opacity:.8;
+  animation: fall linear forwards;
+  color:#38bdf8;
+  pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+/* ===== HEADER ===== */
+header{
+  padding:90px 20px;
+  text-align:center;
+  background:
+    linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),
+    url("https://images.unsplash.com/photo-1510511459019-5dda7724fd87");
+  background-size:cover;
+  border-bottom:6px solid #38bdf8;
+}
+header h1{
+  font-size:3.2em;
+  color:#7dd3fc;
+}
+header p{
+  max-width:900px;
+  margin:auto;
+  font-size:1.2em;
+  color:#cbd5e1;
+}
+
+/* ===== BUTTONS ===== */
+button{
+  padding:12px 28px;
+  margin:8px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#38bdf8,#6366f1);
+  color:#020617;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  max-width:1200px;
+  margin:auto;
+  padding:60px 20px;
+}
+.box{
+  background:rgba(255,255,255,0.06);
+  border-radius:30px;
+  padding:35px;
+  margin-bottom:45px;
+  box-shadow:0 0 40px rgba(56,189,248,.5);
+}
+
+/* ===== MEDIA ===== */
+img,video{
+  width:100%;
+  border-radius:25px;
+  border:4px solid #38bdf8;
+  margin-top:20px;
+}
+
+/* ===== QUIZ ===== */
+.quiz-box{display:none}
+.question{font-size:1.3em;margin-bottom:20px}
+.options label{
+  display:block;
+  background:rgba(0,0,0,.4);
+  padding:12px;
+  border-radius:15px;
+  margin-bottom:12px;
+  cursor:pointer;
+}
+.options label:hover{background:rgba(56,189,248,.3)}
+.result{text-align:center;font-size:1.5em}
+
+/* ===== CERTIFICATE ===== */
+.certificate{
+  display:none;
+  background:#fff;
+  color:#000;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+}
+.certificate h2{color:#3d9ecb}
+
+/* ===== LOGO ===== */
+.logo,.thankyou{
+  text-align:center;
+  border:6px solid #38bdf8;
+  border-radius:35px;
+  padding:35px;
+  font-size:2.5em;
+  color:#7dd3fc;
+}
+footer{text-align:center;color:#9ca3af;padding:25px}
+</style>
+</head>
+<style>
+    .section h2{color: #4341e7;}
+</style>
+
+<body>
+
+<div class="symbols" id="symbols"></div>
+
+<header>
+<h1>CYBER SECURITY FOR STUDENTS</h1>
+<p id="headerText">Cyber Security Awareness Project for Students</p>
+
+<button onclick="toggleLang()">English / தமிழ்</button>
+<button onclick="voiceEN()">AI Voice EN</button>
+<button onclick="voiceTA()">AI Voice TA</button>
+<button onclick="startAnimation()">Start Cyber Animation</button>
+<button onclick="startQuiz()">Start Cyber Quiz</button>
+</header>
+
+<!-- INTRO -->
+<section class="section">
+<div class="box">
+<h2 id="introTitle">Introduction to Cyber Security </h2>
+<p id="introText">
+Cyber security is the practice of protecting data from digital attacks.
+</p>
+</div>
+</section>
+
+<!-- RULES -->
+<section class="section">
+<div class="box">
+<h2 id="ruleTitle">If You Do This, You Will Get Caught By Scammers</h2>
+<ol id="rules">
+<li>Share OTP or passwords with anyone.</li>
+<li>Don't verify links before clicking.</li>
+<li>Do not secure Wi-Fi with strong passwords.</li>
+<li>Allow pblic Wi-Fi for sensitive work.</li>
+<li>Share personal information online.</li>
+</ol>
+</div>
+</section>
+
+<!-- IMAGE -->
+<section class="section">
+<div class="box">
+<h2 id="targetTitle">Why Students Are Targeted ???</h2>
+<img src="img/cyb 1.jpg " ><br>
+<ul id="points">
+<li>Students are frequent internet users but may lack experience.</li>
+</ul>
+<h2>Hackers tricks students by</h2>
+<ol>
+<li>Fake gaming rewards.</li>
+<li>Fake scholarships.</li>
+<li>Fake prize message.</li>
+
+</ol>
+
+</div>
+</section>
+
+<!-- VIDEO -->
+<section class="section">
+<div class="box">
+<h2>Cyber Safety Awareness Video</h2>
+<video controls>
+<source src="video 1.mp4" type="video/mp4">
+</video>
+<br><br>
+<p>This video explains cyber attacks in a simple way and teaches students how to stay safe.</p>
+<br><br><br>
+<h2>Go to top of website and click "Start Cyber Quiz" for a task.</h2>
+</div>
+</section>
+
+
+<!-- QUIZ -->
+<section class="section">
+<div class="box quiz-box" id="quizBox">
+<div id="question" class="question"></div>
+<div id="options" class="options"></div>
+<button onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="box result" id="resultBox" style="display:none">
+<p id="scoreText"></p>
+<input type="text" id="studentName" placeholder="Enter your name">
+<br><br>
+<button onclick="generateCertificate()">Generate Certificate</button>
+</div>
+
+<div class="certificate" id="certificateBox">
+<h2>Certificate of Cyber Awareness</h2>
+<p>This certifies that</p>
+<h1 id="certName"></h1>
+<p>has successfully completed the Cyber Security Quiz</p>
+<p id="certScore"></p>
+<p>🛡 Stay Safe Online 🛡</p>
+</div>
+</section>
+<hr><hr>
+
+<h3>Click the below link to win Rs. 5000 💰</h3>
+<h2><a href="gift.html">Win-cash-prize.com</a></h2>
+
+
+<!-- LOGO -->
+<section class="section">
+<div class="logo">🛡 YOU SHOULD BE SAFE 🛡</div>
+</section>
+
+<!-- THANK YOU -->
+<section class="section">
+<div class="thankyou">THANK YOU</div>
+</section>
+
+<footer>Cyber Security For Students</footer>
+<br><hr>
+<h2>This Project Was Done By</h2>
+<ol>
+  <li>T.A. Srihariniranjan</li>
+  <li>A. Hari Surya</li>
+  <li>P. Keerthivarman</li>
+  <li>S. Gurushankar</li>
+</ol>
+<script>
+/* ===== LANGUAGE ===== */
+let tamil=false;
+function toggleLang(){
+tamil=!tamil;
+document.getElementById("headerText").innerText =
+tamil?"மாணவர்களுக்கான சைபர் பாதுகாப்பு திட்டம்":"Cyber Security Awareness Project for Students";
+document.getElementById("introTitle").innerText =
+tamil?"சைபர் பாதுகாப்பு அறிமுகம்":"Introduction to Cyber Security";
+document.getElementById("introText").innerText =
+tamil?"சைபர் பாதுகாப்பு என்பது டிஜிட்டல் தாக்குதல்களிலிருந்து தகவல்களை பாதுகாப்பது.":
+"Cyber security is the practice of protecting data from digital attacks.";
+loadQuestion();
+}
+
+/* ===== VOICE ===== */
+function voiceEN(){
+speechSynthesis.speak(new SpeechSynthesisUtterance(
+"Never share your OTP or passwords. Stay safe online."
+));
+}
+function voiceTA(){
+speechSynthesis.speak(new SpeechSynthesisUtterance(
+"OTP மற்றும் கடவுச்சொற்களை யாருடனும் பகிர வேண்டாம்."
+));
+}
+
+/* ===== ANIMATION ===== */
+function startAnimation(){
+let c=document.getElementById("symbols");
+c.innerHTML="";
+let icons=["🔒","🛡","💻","📱"];
+for(let i=0;i<30;i++){
+let s=document.createElement("span");
+s.innerText=icons[Math.floor(Math.random()*icons.length)];
+s.style.left=Math.random()*100+"%";
+s.style.animationDuration=4+Math.random()*6+"s";
+c.appendChild(s);
+}
+}
+
+/* ===== QUIZ DATA ===== */
+const quizEN=[["What does OTP stand for?",["One Time Password","Open Text","Online Transfer","Only Test"],0],
+["What is phishing?",["Fishing","Fake messages","Virus","Firewall"],1],
+["Strong password?",["1234","password","Hari@2026!","abcd"],2],
+["Public Wi-Fi safe for banking?",["Yes","No","Sometimes","Always"],1],
+["Cyberbullying should be?",["Ignored","Reported","Shared","Liked"],1],
+["Malware is?",["Hardware","Virus software","Browser","Antivirus"],1],
+["HTTPS means?",["Secure","Hack","Virus","Game"],0],
+["Tell if hacked?",["No one","Friends","Parents","Scammer"],2],
+["Sharing OTP is?",["Safe","Dangerous","Normal","Required"],1],
+["Firewall used for?",["Protection","Games","Speed","Storage"],0],
+["Fake prizes are?",["Real","Scams","Govt","Scholarship"],1],
+["Updating apps is?",["Risky","Useless","Important","Illegal"],2],
+["Strong password includes?",["Letters","Numbers","Symbols","All"],3],
+["Click unknown links?",["Safe","Fun","Dangerous","Required"],2],
+["Cyber crime?",["Online scam","Homework","Email","Music"],0],
+["Antivirus helps to?",["Hack","Protect","Slow","Delete"],1],
+["Personal data?",["Password","Wallpaper","Score","Music"],0],
+["2FA means?",["2 users","Password+OTP","2 emails","2 phones"],1],
+["Cyber security protects?",["Food","Data","Books","Money only"],1],
+["Best habit?",["Share info","Strong password","Ignore updates","Public Wi-Fi"],1]];
+
+const quizTA=[["OTP என்பதன் விரிவாக்கம்?",["ஒரு முறை கடவுச்சொல்","திறந்த உரை","ஆன்லைன் பரிமாற்றம்","சோதனை"],0],
+["Phishing என்றால்?",["மீன் பிடித்தல்","பொய்யான செய்திகள்","வைரஸ்","ஃபயர்வால்"],1],
+["வலுவான கடவுச்சொல்?",["1234","password","Hari@2026!","abcd"],2],
+["பொது Wi-Fi பாதுகாப்பா?",["ஆம்","இல்லை","சில நேரம்","எப்போதும்"],1],
+["Cyber bullying?",["புறக்கணி","புகார்","பகிர்","விருப்பு"],1],
+["Malware என்றால்?",["ஹார்ட்வேர்","வைரஸ்","உலாவி","ஆன்டி வைரஸ்"],1],
+["HTTPS என்றால்?",["பாதுகாப்பு","ஹேக்","வைரஸ்","விளையாட்டு"],0],
+["ஹேக் ஆனால் யாரிடம்?",["யாரும் இல்லை","நண்பர்கள்","பெற்றோர்","ஹேக்கர்"],2],
+["OTP பகிர்வது?",["பாதுகாப்பு","ஆபத்து","சாதாரணம்","தேவை"],1],
+["Firewall பயன்பாடு?",["பாதுகாப்பு","விளையாட்டு","வேகம்","சேமிப்பு"],0],
+["பொய்யான பரிசுகள்?",["உண்மை","ஏமாற்று","அரசு","உதவி"],1],
+["App புதுப்பிப்பு?",["ஆபத்து","தேவை இல்லை","முக்கியம்","சட்டவிரோதம்"],2],
+["வலுவான கடவுச்சொல்?",["எழுத்து","எண்","சின்னம்","அனைத்தும்"],3],
+["அறியாத லிங்க்?",["பாதுகாப்பு","வேடிக்கை","ஆபத்து","தேவை"],2],
+["Cyber crime?",["ஆன்லைன் மோசடி","பாடம்","Email","இசை"],0],
+["Antivirus?",["ஹேக்","பாதுகாப்பு","மெது","அழி"],1],
+["தனிப்பட்ட தகவல்?",["கடவுச்சொல்","வால்பேப்பர்","மதிப்பெண்","இசை"],0],
+["2FA?",["2 பேர்","கடவுச்சொல்+OTP","2 Email","2 Phone"],1],
+["Cyber security பாதுகாக்கும்?",["உணவு","தரவு","புத்தகம்","பணம் மட்டும்"],1],
+["சிறந்த பழக்கம்?",["பகிர்வு","வலுவான கடவுச்சொல்","புதுப்பிப்பு இல்லை","பொது Wi-Fi"],1]];
+
+let qIndex=0,score=0;
+
+function startQuiz(){
+qIndex=0;score=0;
+document.getElementById("quizBox").style.display="block";
+document.getElementById("resultBox").style.display="none";
+document.getElementById("certificateBox").style.display="none";
+loadQuestion();
+startAnimation();
+}
+
+function loadQuestion(){
+let q=(tamil?quizTA:quizEN)[qIndex];
+document.getElementById("question").innerText=`Q${qIndex+1}. ${q[0]}`;
+let html="";
+q[1].forEach((o,i)=>{
+html+=`<label><input type="radio" name="opt" value="${i}"> ${o}</label>`;
+});
+document.getElementById("options").innerHTML=html;
+}
+
+function nextQuestion(){
+let sel=document.querySelector("input[name='opt']:checked");
+if(!sel){alert("Select an option");return;}
+let ans=(tamil?quizTA:quizEN)[qIndex][2];
+if(+sel.value===ans) score++;
+qIndex++;
+if(qIndex<20) loadQuestion();
+else showResult();
+}
+
+function showResult(){
+document.getElementById("quizBox").style.display="none";
+document.getElementById("resultBox").style.display="block";
+document.getElementById("scoreText").innerText=`Score: ${score} / 20`;
+}
+
+function generateCertificate(){
+let name=document.getElementById("studentName").value;
+if(!name){alert("Enter name");return;}
+document.getElementById("certName").innerText=name;
+document.getElementById("certScore").innerText=`Score: ${score} / 20`;
+document.getElementById("certificateBox").style.display="block";
+}
+</script>
+
+</body>
+</html>
+
